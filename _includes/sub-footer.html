@@ -50,7 +50,7 @@
   }
 
   var siteFooter = document.querySelector(".site-footer");
-  if (localStorage.getItem("sf-hidden") === "true") {
+  if (localStorage.getItem("sf-hidden") !== "false") {
     siteFooter.classList.add("sub-footer-hidden");
   }
 

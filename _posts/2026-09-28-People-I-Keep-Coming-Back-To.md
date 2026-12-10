@@ -14,11 +14,8 @@ tags: [People, Engineering]
     }
 </style>
 
-## People I Keep Coming Back To
+**These are the people whose work makes me stop and ask: How did they think of this?**
 
-#### These are the people whose work makes me stop and ask: How did they think of this?
-
-<br>
 
 ## Artificial Intelligence
 ---
