@@ -1,8 +1,11 @@
 ---
 layout: base
 ---
-<article class="post detail-page">
-  <a class="detail-back" href="{{ '/projects/' | relative_url }}">← All projects</a>
+<article class="post detail-page project-detail-page">
+  <a class="detail-back" href="{{ '/projects/' | relative_url }}">
+    <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+    All projects
+  </a>
 
   <header class="post-header">
     <h1 class="post-title">{{ page.title | escape }}</h1>
@@ -16,10 +19,22 @@ layout: base
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %Y" }}</time>
       {% endif %}
       {% if page.repo %}
-      <a class="detail-link" href="{{ page.repo }}" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+      <a class="detail-link" href="{{ page.repo }}" target="_blank" rel="noopener noreferrer">
+        Repository
+        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+      </a>
       {% endif %}
     </div>
   </header>
+
+  {% if page.logo %}
+  <div class="project-content-logo{% if page.logo_dark %} has-dark{% endif %}">
+    <img class="logo-light" src="{{ page.logo | relative_url }}" alt="">
+    {% if page.logo_dark %}
+    <img class="logo-dark" src="{{ page.logo_dark | relative_url }}" alt="">
+    {% endif %}
+  </div>
+  {% endif %}
 
   <div class="post-content">
     {{ content }}
