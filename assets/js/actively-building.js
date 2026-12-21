@@ -9,9 +9,7 @@ import caveat from "./tegaki/fonts/caveat/bundle.js";
 const root = document.querySelector(".actively-building");
 
 if (root) {
-  const segments = Array.from(
-    root.querySelectorAll("[data-tegaki-segment]"),
-  );
+  const segments = Array.from(root.querySelectorAll("[data-tegaki-segment]"));
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const smoothstep = (t) => {
     const x = clamp(t, 0, 1);
@@ -172,8 +170,10 @@ if (root) {
     }
 
     const duration = computeTimeline(text, caveat, timing).totalDuration / speed;
+    const isLink = segment.classList.contains("actively-building-link");
 
     segment.textContent = "";
+    segment.setAttribute("aria-label", text);
 
     const engine = new TegakiEngine(segment, {
       font: caveat,
@@ -190,7 +190,7 @@ if (root) {
       onComplete: () => {
         segment.classList.add("is-written");
 
-        if (segment.classList.contains("actively-building-link")) {
+        if (isLink) {
           segment.classList.add("is-underlined");
         }
 

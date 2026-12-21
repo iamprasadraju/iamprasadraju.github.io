@@ -63,6 +63,7 @@ h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr, h6 + hr {
 }
 
 .site-title {
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", "Apple Color Emoji", Roboto, Helvetica, Arial, sans-serif;
   background: linear-gradient(
     110deg,
     #8b949e 0%,
@@ -170,6 +171,7 @@ h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr, h6 + hr {
     max-width: 100%;
     font-family: 'Caveat', cursive;
     font-size: clamp(13.6px, 4.3vw, 22px);
+    font-weight: 500;
     letter-spacing: 0.5px;
     color: #424a53;
     transform: rotate(-1.5deg);
@@ -182,14 +184,14 @@ h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr, h6 + hr {
   }
 
   .actively-building-label {
-    font-weight: 500;
+    font-weight: inherit;
     opacity: 1;
     white-space: nowrap;
   }
 
   .actively-building-dot {
     display: inline-block;
-    font-weight: 500;
+    font-weight: inherit;
     opacity: 0.45;
     line-height: 1;
     transform: scale(0.72);
@@ -199,11 +201,13 @@ h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr, h6 + hr {
 
   .actively-building.tegaki-ready .actively-building-dot {
     opacity: 0;
+    transition: none;
   }
 
   .actively-building.tegaki-ready .actively-building-dot.is-visible {
     opacity: 0.45;
     transform: scale(1);
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .col-title {
@@ -224,42 +228,64 @@ h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr, h6 + hr {
   
   .actively-building-link {
     position: relative;
-    font-weight: 700;
-    color: currentColor !important;
+    font-weight: inherit;
+    color: #2563eb !important;
     text-decoration: none !important;
     white-space: nowrap;
     opacity: 1;
     transition: opacity 0.2s ease;
   }
 
+  .actively-building-link::before,
   .actively-building-link::after {
     content: '';
     position: absolute;
     left: -2%;
     right: -2%;
     bottom: -0.14em;
-    height: 0.26em;
-    background: currentColor;
+    height: 0.24em;
+    background: #2563eb;
     opacity: 0;
     transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%204.6C21%202.5%2039%205.3%2058%203.8%2074%202.4%2088%205%2099%202.7'%20fill='none'%20stroke='%23000'%20stroke-width='3.0'%20stroke-linecap='round'/%3E%3C/svg%3E");
+    z-index: 2;
+    transition:
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+      opacity 140ms ease 40ms;
     -webkit-mask-position: left center;
     -webkit-mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%204.6C21%202.5%2039%205.3%2058%203.8%2074%202.4%2088%205%2099%202.7'%20fill='none'%20stroke='%23000'%20stroke-width='3.0'%20stroke-linecap='round'/%3E%3C/svg%3E");
     mask-position: left center;
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     pointer-events: none;
   }
 
+  .actively-building-link::after {
+    transform-origin: left center;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%203.7C17%201.9%2033%205.1%2051%203.3C68%201.7%2084%204.6%2099%202.8'%20fill='none'%20stroke='%23000'%20stroke-width='2.1'%20stroke-linecap='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%203.7C17%201.9%2033%205.1%2051%203.3C68%201.7%2084%204.6%2099%202.8'%20fill='none'%20stroke='%23000'%20stroke-width='2.1'%20stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  .actively-building-link::before {
+    bottom: -0.18em;
+    transform-origin: right center;
+    transition:
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 340ms,
+      opacity 140ms ease 340ms;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%202.9C18%204.5%2035%202.2%2053%203.9C70%205.3%2086%202.6%2099%203.6'%20fill='none'%20stroke='%23000'%20stroke-width='1.9'%20stroke-linecap='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%202.9C18%204.5%2035%202.2%2053%203.9C70%205.3%2086%202.6%2099%203.6'%20fill='none'%20stroke='%23000'%20stroke-width='1.9'%20stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  .actively-building.is-complete .actively-building-link::before,
   .actively-building.is-complete .actively-building-link::after,
-  .actively-building-link.is-underlined::after {
-    opacity: 0.7;
+  .actively-building-link.is-underlined::before,
+  .actively-building-link.is-underlined::after,
+  .actively-building-link:hover::before,
+  .actively-building-link:hover::after,
+  .actively-building-link:focus-visible::before,
+  .actively-building-link:focus-visible::after {
+    opacity: 0.85;
     transform: scaleX(1);
-    transition-delay: 0.05s;
   }
 
   .actively-building-link:hover,
@@ -267,22 +293,18 @@ h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr, h6 + hr {
     opacity: 1;
   }
 
-  .actively-building-link:hover::after,
-  .actively-building-link:focus-visible::after {
-    opacity: 0.7;
-    transform: scaleX(1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .actively-building-link::after {
-      transition: none;
-    }
-  }
-
   .actively-building-link:focus-visible {
     outline: 1px solid currentColor;
     outline-offset: 3px;
     border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .actively-building-dot,
+    .actively-building-link::before,
+    .actively-building-link::after {
+      transition: none;
+    }
   }
   
   .col-title {
