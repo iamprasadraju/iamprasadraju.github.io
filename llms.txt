@@ -26,6 +26,7 @@ Artificial Intelligence, Game Theory, Quantum Physics, Neuroscience, Bioinformat
 
 ## Links & Entities
 - [Website]({{ '/' | absolute_url }})
+- [Stats]({{ '/stats/' | absolute_url }})
 - [GitHub](https://github.com/iamprasadraju)
 - [Hugging Face](https://huggingface.co/iamprasadraju)
 - [Google Scholar](https://scholar.google.com/citations?hl=en&user=n_0swYgAAAAJ)

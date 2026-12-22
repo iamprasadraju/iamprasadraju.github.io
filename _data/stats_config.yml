@@ -1,0 +1,203 @@
+# Configuration for scripts/sync_stats.rb — source data for the /stats/ page.
+
+username: iamprasadraju
+
+# Commits are matched by email (case-insensitive), GitHub noreply pattern, or exact author name.
+author_emails:
+  - gls.prasadraju@gmail.com
+
+author_names:
+  - iamprasadraju
+  - Prasad Raju G
+
+# IANA timezone used for day and hour buckets.
+timezone: Asia/Kolkata
+
+# Rolling windows in days (all relative to today in the configured timezone).
+# 7D → daily buckets, 30D → weekly buckets, 12M → monthly buckets.
+windows:
+  7d: 7
+  30d: 30
+  12m: 365
+
+# Repository scope
+include_forks: false
+include_private: true
+hide_private_names: true
+
+exclude_repos:
+  - iamprasadraju.github.io
+  - QLang
+  - jekyll-obsidian-theme
+
+# Safety guard: skip repositories larger than this (GitHub API size, in MB).
+max_repo_size_mb: 750
+
+# How far back to shallow-clone history. Must exceed the longest window plus
+# the rolling-average lookback.
+shallow_months: 14
+
+# Chart limits
+top_repos: 6
+top_languages: 8
+
+# Programming-language source extensions counted as handwritten code.
+# Everything else (docs, data, config, notebooks, lockfiles) is excluded.
+languages:
+  # Python
+  py: Python
+  pyi: Python
+  pyx: Python
+  pxd: Python
+  # Rust
+  rs: Rust
+  # C / C++
+  c: C
+  h: C
+  cc: C++
+  cpp: C++
+  cxx: C++
+  hpp: C++
+  hh: C++
+  hxx: C++
+  ino: C++
+  # JVM / .NET
+  java: Java
+  kt: Kotlin
+  kts: Kotlin
+  scala: Scala
+  sc: Scala
+  groovy: Groovy
+  cs: C#
+  fs: F#
+  fsi: F#
+  fsx: F#
+  vb: Visual Basic
+  # Web
+  js: JavaScript
+  mjs: JavaScript
+  cjs: JavaScript
+  jsx: JavaScript
+  ts: TypeScript
+  mts: TypeScript
+  cts: TypeScript
+  tsx: TypeScript
+  html: HTML
+  htm: HTML
+  css: CSS
+  scss: CSS
+  sass: CSS
+  less: CSS
+  vue: Vue
+  svelte: Svelte
+  astro: Astro
+  # Systems / mobile / scripting
+  go: Go
+  rb: Ruby
+  rake: Ruby
+  php: PHP
+  swift: Swift
+  m: Objective-C
+  mm: Objective-C
+  dart: Dart
+  lua: Lua
+  pl: Perl
+  pm: Perl
+  r: R
+  jl: Julia
+  sh: Shell
+  bash: Shell
+  zsh: Shell
+  fish: Shell
+  ksh: Shell
+  ps1: PowerShell
+  psm1: PowerShell
+  # Functional / data / hardware / low-level
+  hs: Haskell
+  lhs: Haskell
+  ml: OCaml
+  mli: OCaml
+  ex: Elixir
+  exs: Elixir
+  erl: Erlang
+  hrl: Erlang
+  clj: Clojure
+  cljs: Clojure
+  cljc: Clojure
+  zig: Zig
+  nim: Nim
+  d: D
+  cr: Crystal
+  v: V
+  sol: Solidity
+  asm: Assembly
+  s: Assembly
+  sql: SQL
+  proto: Protobuf
+  graphql: GraphQL
+  gql: GraphQL
+  thrift: Thrift
+  tf: Terraform
+  hcl: HCL
+  erb: ERB
+  ejs: EJS
+  hbs: Handlebars
+  liquid: Liquid
+
+# Paths never counted, even if they match a source extension.
+# Compared with File.fnmatch (FNM_PATHNAME | FNM_EXTGLOB | FNM_DOTMATCH).
+exclude_paths:
+  - "**/*.lock"
+  - "**/package-lock.json"
+  - "**/yarn.lock"
+  - "**/pnpm-lock.yaml"
+  - "**/bun.lockb"
+  - "**/Cargo.lock"
+  - "**/poetry.lock"
+  - "**/Gemfile.lock"
+  - "**/uv.lock"
+  - "**/*.min.js"
+  - "**/*.min.css"
+  - "**/*.map"
+  - "**/node_modules/**"
+  - "**/vendor/**"
+  - "**/vendored/**"
+  - "**/third_party/**"
+  - "**/third-party/**"
+  - "**/deps/**"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/target/**"
+  - "**/out/**"
+  - "**/_site/**"
+  - "**/.jekyll-cache/**"
+  - "**/.sass-cache/**"
+  - "**/__pycache__/**"
+  - "**/.venv/**"
+  - "**/venv/**"
+  - "**/generated/**"
+  - "**/gen/**"
+  - "**/*.pb.*"
+  - "**/*_generated.*"
+  - "**/*.generated.*"
+  - "**/*.g.dart"
+  - "**/*.freezed.dart"
+  - "**/*.designer.cs"
+  - "**/*.ipynb"
+  - "**/*.md"
+  - "**/*.markdown"
+  - "**/*.rst"
+  - "**/*.adoc"
+  - "**/*.txt"
+  - "**/*.json"
+  - "**/*.json5"
+  - "**/*.jsonc"
+  - "**/*.yml"
+  - "**/*.yaml"
+  - "**/*.toml"
+  - "**/*.ini"
+  - "**/*.cfg"
+  - "**/*.csv"
+  - "**/*.tsv"
+  - "**/*.xml"
+  - "**/*.svg"
